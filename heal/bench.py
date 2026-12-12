@@ -40,8 +40,8 @@ def bench():
                 f"{statistics.median(s['days_later'] for _, s in fixed):.0f} days" if fixed else ""),
              f"- Made right again by the code (the removed name came back): {len(back)}",
              f"- Still stale at the pinned commit: {len(stale) - len(fixed) - len(back)}",
-             f"- Argument renames the docs used: {len(renames)} sections; the mechanical fix was suggested for "
-             f"{sum(r['suggested'] for r in renames)} and matches the maintainers' own edit in {sum(r['matched'] for r in renames)}",
+             (f"- Argument renames the docs used: {len(renames)} sections; the mechanical fix was suggested for "
+             f"{sum(r['suggested'] for r in renames)} and matches the maintainers' own edit in {sum(r['matched'] for r in renames)}"),
              "", "| Commit | Change | Doc section | Why | Fixed |", "|---|---|---|---|---|"]
     for e, s in stale:
         c = e["change"]

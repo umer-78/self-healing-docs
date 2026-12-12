@@ -10,7 +10,7 @@ BREAKING = ("removed", "parameter removed")
 
 
 def git(repo, *args):
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False).stdout
 
 
 def show(repo, rev, path):
@@ -125,6 +125,6 @@ def restored(repo, commit, change, package):
                                               f"{commit}..HEAD", "--", package).split("\n")), 1):
         rev, when = line.split()
         if git(repo, "grep", "-q", "-E", rf"^\s*(def|class) {name}\b", rev, "--", package) is not None and \
-                subprocess.run(["git", "-C", str(repo), "grep", "-q", "-E", rf"^(def|class) {name}\b", rev, "--", package]).returncode == 0:
+                subprocess.run(["git", "-C", str(repo), "grep", "-q", "-E", rf"^(def|class) {name}\b", rev, "--", package], check=False).returncode == 0:
             return {"commits_later": n, "days_later": (int(when) - start) / 86400}
     return None
